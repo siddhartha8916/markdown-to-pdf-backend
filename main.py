@@ -10,16 +10,17 @@ app = FastAPI(title="MarkdownForge PDF Backend")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",      # Local dev
-        "http://localhost:5173",      # Vite dev server
+        "http://localhost:3000",
+        "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
         "http://0.0.0.0:3000",
-        "*",                          # Allow all origins in development
+        "https://markdown-to-pdf-frontend.vercel.app",  # Vercel production
+        "*",  # Allow all origins
     ],
-    allow_methods=["POST", "OPTIONS", "GET"],
-    allow_headers=["Content-Type"],
-    allow_credentials=True,
+    allow_methods=["*"],  # Allow all methods
+    allow_headers=["*"],  # Allow all headers
+    allow_credentials=False,  # Set to False when using "*"
 )
 
 
